@@ -205,7 +205,109 @@ READY-TO-ORDER PRODUCTS • HANDCRAFTED WITH CARE
     © 2026 Precision Burn Studio • Custom laser engraving
   </div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const storeSupabase = window.supabase.createClient(
+  "https://novkaqylwqdtwceypyrk.supabase.co",
+  "sb_publishable_XCShczpfe0WhoNWuUYgGug_-M9o_c0t"
+);
+
+async function loadStoreProducts() {
+  const grid = document.getElementById("storeProductGrid");
+
+  try {
+    const { data: products, error } = await storeSupabase
+      .from("store_products")
+      .select("id, product_name, description, category, price, image_path, display_order")
+      .eq("published", true)
+      .eq("archived", false)
+      .order("display_order", { ascending: true });
+
+    if (error) throw error;
+
+    grid.innerHTML = "";
+
+    if (!products || products.length === 0) {
+      grid.innerHTML = `
+        <div class="store-empty">
+          <h3>Our Store Is Getting Ready!</h3>
+          <p>We're preparing our collection of handcrafted products. Check back soon!</p>
+        </div>
+      `;
+      return;
+    }
+
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "store-product";
+
+      if (product.image_path) {
+        const image = document.createElement("img");
+        const path = product.image_path;
+
+        if (/^https?:\/\//i.test(path)) {
+          image.src = path;
+        } else {
+          const cleanPath = path
+            .replace(/^\/+/, "")
+            .replace(/^store-products\//, "");
+
+          const { data } = storeSupabase.storage
+            .from("store-products")
+            .getPublicUrl(cleanPath);
+
+          image.src = data.publicUrl;
+        }
+
+        image.alt = product.product_name || "Handcrafted product";
+        image.loading = "lazy";
+        card.appendChild(image);
+      }
+
+      if (product.category) {
+        const category = document.createElement("p");
+        category.textContent = product.category.toUpperCase();
+        card.appendChild(category);
+      }
+
+      const name = document.createElement("h3");
+      name.textContent = product.product_name;
+      card.appendChild(name);
+
+      if (product.description) {
+        const description = document.createElement("p");
+        description.textContent = product.description;
+        card.appendChild(description);
+      }
+
+      const price = document.createElement("div");
+      price.className = "store-price";
+      price.textContent = Number.isFinite(Number(product.price))
+        ? new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD"
+          }).format(Number(product.price))
+        : "";
+
+      card.appendChild(price);
+      grid.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Store loading error:", error);
+
+    grid.innerHTML = `
+      <div class="store-empty">
+        <h3>We're Having Trouble Loading the Store</h3>
+        <p>Please check back shortly.</p>
+      </div>
+    `;
+  }
+}
+
+loadStoreProducts();
+</script>
 <script src="script.js"></script>
 
 </body>
