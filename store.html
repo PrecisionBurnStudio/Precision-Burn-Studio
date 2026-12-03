@@ -1,1 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Shop ready-to-order laser engraved gifts and handcrafted products from Precision Burn Studio.">
+<title>Online Store | Precision Burn Studio</title>
+<link rel="stylesheet" href="styles.css">
 
+<style>
+.store-hero {
+  padding: 85px 20px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0,#403315,#090909 68%);
+  border-bottom: 1px solid #302710;
+}
+.store-hero h1 {
+  font-size: clamp(42px,7vw,76px);
+  line-height: 1;
+  margin: 18px 0;
+}
+.store-hero h1 span {color:var(--gold)}
+.store-hero p {
+  max-width: 650px;
+  margin: 20px auto;
+  color: #aaa;
+}
+.store-content {padding:75px 0}
+.store-intro {text-align:center;margin-bottom:45px}
+.store-intro p {color:#999;font-size:13px}
+.store-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.store-product {
+  background:#111;
+  border:1px solid #292929;
+  padding:17px;
+  border-radius:5px;
+}
+.store-product img {
+  width:100%;
+  height:240px;
+  object-fit:contain;
+  background:#171717;
+  border-radius:5px;
+}
+.store-product h3 {font-size:17px;margin:16px 0 5px}
+.store-product p {font-size:12px;color:#999}
+.store-price {
+  color:var(--gold);
+  font-size:20px;
+  font-weight:800;
+  margin:15px 0;
+}
+.store-empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:55px 20px;
+  border:1px dashed #444;
+  color:#999;
+}
+.store-cart-link {
+  border:1px solid var(--gold);
+  padding:10px 15px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+}
+.store-note {
+  margin-top:45px;
+  padding:25px;
+  background:#151515;
+  border-left:3px solid var(--gold);
+  color:#aaa;
+  font-size:12px;
+}
+@media(max-width:850px) {
+  .store-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px) {
+  .store-grid {grid-template-columns:1fr}
+  .store-hero {padding:65px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+READY-TO-ORDER PRODUCTS • HANDCRAFTED WITH CARE
+</div>
+
+<header class="header">
+  <div class="wrap navwrap">
+    <a class="brand" href="index.html">
+      <img src="assets/precision-burn-studio-logo.png"
+      alt="Precision Burn Studio">
+    </a>
+
+    <button class="hamburger" aria-label="Open menu"
+    aria-expanded="false">☰</button>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Custom Products</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="navbutton" href="custom-order.html">GET A QUOTE</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="store-hero">
+  <div class="wrap">
+    <div class="kicker">PRECISION BURN STUDIO ONLINE STORE</div>
+
+    <h1>Shop Our <span>Creations.</span></h1>
+
+    <p>
+      Discover handcrafted laser-engraved products,
+      unique gifts and ready-to-order creations.
+      Every item is made with care, precision and
+      attention to detail.
+    </p>
+
+    <a class="btn gold" href="#shop">EXPLORE THE STORE</a>
+  </div>
+</section>
+
+<section id="shop" class="store-content">
+  <div class="wrap">
+
+    <div class="store-intro">
+      <div class="kicker">THE COLLECTION</div>
+      <h2>Find Something <span>Special.</span></h2>
+      <p>
+        Browse our available products and discover
+        something worth giving, keeping or displaying.
+      </p>
+    </div>
+
+    <div id="storeProductGrid" class="store-grid">
+
+      <div class="store-empty">
+        <h3>Our Store Is Getting Ready!</h3>
+        <p>
+          We're preparing our collection of handcrafted
+          products. Check back soon!
+        </p>
+      </div>
+
+    </div>
+
+    <div class="store-note">
+      <strong>Looking for something personalized?</strong>
+      <p>
+        Products requiring custom names, dates, photographs
+        or special designs belong in our custom-order process.
+      </p>
+      <a class="arrow" href="custom-order.html">
+        Request a Custom Order →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+
+    <div>
+      <a class="brand footer-brand" href="index.html">
+        <img src="assets/precision-burn-studio-logo.png"
+        alt="Precision Burn Studio">
+      </a>
+      <p>You bring the idea. We bring it to life.</p>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Custom Products</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="pricing.html">Pricing</a>
+    </div>
+
+    <div>
+      <h4>Need Something Custom?</h4>
+      <a href="custom-order.html">Request a Quote</a>
+      <a href="mailto:precisionburnstudio@yahoo.com">
+        Contact Gregory
+      </a>
+      <p>precisionburnstudio@yahoo.com</p>
+    </div>
+
+  </div>
+
+  <div class="wrap copyright">
+    © 2026 Precision Burn Studio • Custom laser engraving
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
