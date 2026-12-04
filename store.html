@@ -242,6 +242,113 @@
   text-decoration: underline;
   cursor: pointer;
 }
+  /* STORE CHECKOUT */
+
+.store-checkout[hidden] {
+  display: none !important;
+}
+
+.store-checkout {
+  padding: 65px 0;
+  background: #0b0b0b;
+}
+
+.store-checkout-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.store-checkout-heading p {
+  color: #999;
+}
+
+.store-checkout-panel {
+  background: #111;
+  border: 1px solid #303030;
+  border-radius: 5px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.store-checkout-panel h3 {
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.store-checkout-panel label:not(.store-delivery-option) {
+  display: block;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 15px 0 7px;
+}
+
+.store-checkout-panel input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 13px;
+  background: #191919;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  color: white;
+  font: inherit;
+}
+
+.store-checkout-panel input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.store-delivery-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #eee;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.store-delivery-option input {
+  margin-top: 5px;
+  accent-color: var(--gold);
+}
+
+#storeDeliveryMessage,
+#checkoutShippingNotice {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.checkout-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #292929;
+  color: #ccc;
+}
+
+.checkout-grand-total {
+  border-bottom: none;
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+#storePaymentButton {
+  width: 100%;
+  cursor: pointer;
+}
+
+#storeBackToCart {
+  display: block;
+  margin: 20px auto;
+}
+
+@media(max-width:560px) {
+  .store-checkout-panel {
+    padding: 18px;
+  }
+}
 </style>
 </head>
 
@@ -359,6 +466,93 @@ READY-TO-ORDER PRODUCTS • HANDCRAFTED WITH CARE
     </div>
   </div>
 </div>
+  <section id="storeCheckoutSection" class="store-checkout" hidden>
+  <div class="wrap">
+    <div class="store-checkout-heading">
+      <div class="kicker">PRECISION BURN STUDIO</div>
+      <h2>Complete Your <span>Order.</span></h2>
+      <p>Please enter your contact and shipping information below.</p>
+    </div>
+
+    <form id="storeCheckoutForm">
+
+      <div class="store-checkout-panel">
+        <h3>Customer Information</h3>
+
+        <label for="checkoutName">Full Name</label>
+        <input type="text" id="checkoutName" name="customer_name" required>
+
+        <label for="checkoutEmail">Email Address</label>
+        <input type="email" id="checkoutEmail" name="customer_email" required>
+      </div>
+
+      <div class="store-checkout-panel">
+        <h3>Shipping Information</h3>
+
+        <label for="checkoutAddress">Street Address</label>
+        <input type="text" id="checkoutAddress" name="address" required>
+
+        <label for="checkoutAddress2">Apartment, Suite, etc. (Optional)</label>
+        <input type="text" id="checkoutAddress2" name="address2">
+
+        <label for="checkoutCity">City</label>
+        <input type="text" id="checkoutCity" name="city" required>
+
+        <label for="checkoutState">State</label>
+        <input type="text" id="checkoutState" name="state" required>
+
+        <label for="checkoutZip">ZIP Code</label>
+        <input type="text" id="checkoutZip" name="zip" required>
+      </div>
+
+      <div class="store-checkout-panel">
+        <h3>Delivery Preference</h3>
+
+        <label class="store-delivery-option">
+          <input type="checkbox" id="localDelivery">
+          <span>I live within 30 miles from Lusby, MD and would like local delivery.</span>
+        </label>
+
+        <p id="storeDeliveryMessage">
+          Standard shipping charges will apply.
+        </p>
+      </div>
+
+      <div class="store-checkout-panel">
+        <h3>Order Summary</h3>
+
+        <div id="checkoutOrderItems"></div>
+
+        <div class="checkout-total-row">
+          <span>Subtotal</span>
+          <strong id="checkoutSubtotal">$0.00</strong>
+        </div>
+
+        <div class="checkout-total-row">
+          <span>Delivery / Shipping</span>
+          <strong id="checkoutShipping">$0.00</strong>
+        </div>
+
+        <div class="checkout-total-row checkout-grand-total">
+          <span>Order Total</span>
+          <strong id="checkoutGrandTotal">$0.00</strong>
+        </div>
+
+        <p id="checkoutShippingNotice"></p>
+      </div>
+
+      <button type="submit" id="storePaymentButton" class="btn gold">
+        CONTINUE TO PAYMENT
+      </button>
+
+      <button type="button" id="storeBackToCart" class="store-continue">
+        Return to Shopping Cart
+      </button>
+
+    </form>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
