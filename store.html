@@ -628,7 +628,7 @@ function addToCart(product) {
 
   saveStoreCart();
   updateStoreCart();
-
+updateCheckoutSummary();
   document.getElementById("storeCartOverlay").classList.add("open");
 }
 
@@ -745,6 +745,7 @@ function changeCartQuantity(id, amount) {
 
   saveStoreCart();
   updateStoreCart();
+  updateCheckoutSummary();
 }
 
 // Remove product
@@ -752,6 +753,7 @@ function removeCartItem(id) {
   storeCart = storeCart.filter(item => item.id !== id);
   saveStoreCart();
   updateStoreCart();
+  updateCheckoutSummary();
 }
 
 // Restore cart when page loads
