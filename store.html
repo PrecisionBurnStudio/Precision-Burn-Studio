@@ -883,6 +883,26 @@ storeCartOverlay.addEventListener("click", (event) => {
     storeCartOverlay.classList.remove("open");
   }
 });
+    // Open checkout from cart
+document.getElementById("storeCheckoutButton").addEventListener("click", () => {
+  if (storeCart.length === 0) return;
+
+  storeCartOverlay.classList.remove("open");
+
+  const checkoutSection = document.getElementById("storeCheckoutSection");
+  checkoutSection.hidden = false;
+
+  checkoutSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+// Return from checkout to cart
+document.getElementById("storeBackToCart").addEventListener("click", () => {
+  document.getElementById("storeCheckoutSection").hidden = true;
+  storeCartOverlay.classList.add("open");
+});
 </script>
 <script src="script.js"></script>
 
