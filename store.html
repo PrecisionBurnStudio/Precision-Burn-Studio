@@ -83,6 +83,100 @@
   .store-grid {grid-template-columns:1fr}
   .store-hero {padding:65px 15px}
 }
+  .store-cart-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 9999;
+  justify-content: flex-end;
+}
+
+.store-cart-overlay.open {
+  display: flex;
+}
+
+.store-cart-panel {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  background: #111;
+  border-left: 1px solid var(--gold);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.store-cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+  padding-bottom: 18px;
+}
+
+.store-cart-header h2 {
+  font-size: 21px;
+}
+
+#storeCartClose {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.store-cart-items {
+  flex: 1;
+  padding: 20px 0;
+}
+
+.store-cart-empty {
+  text-align: center;
+  color: #999;
+  padding: 35px 0;
+}
+
+.store-cart-footer {
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.store-cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.store-cart-footer .btn {
+  width: 100%;
+  cursor: pointer;
+}
+
+.store-cart-footer .btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.store-continue {
+  display: block;
+  margin: 18px auto 0;
+  background: none;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media(max-width:560px) {
+  .store-cart-panel {
+    max-width: 100%;
+  }
+}
+
 </style>
 </head>
 
@@ -338,6 +432,27 @@ async function loadStoreProducts() {
 }
 
 loadStoreProducts();
+</script>
+  <script>
+const storeCartOverlay = document.getElementById("storeCartOverlay");
+
+document.getElementById("storeCartButton").addEventListener("click", () => {
+  storeCartOverlay.classList.add("open");
+});
+
+document.getElementById("storeCartClose").addEventListener("click", () => {
+  storeCartOverlay.classList.remove("open");
+});
+
+document.getElementById("storeContinueShopping").addEventListener("click", () => {
+  storeCartOverlay.classList.remove("open");
+});
+
+storeCartOverlay.addEventListener("click", (event) => {
+  if (event.target === storeCartOverlay) {
+    storeCartOverlay.classList.remove("open");
+  }
+});
 </script>
 <script src="script.js"></script>
 
