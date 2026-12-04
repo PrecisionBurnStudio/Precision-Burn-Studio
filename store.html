@@ -415,8 +415,20 @@ async function loadStoreProducts() {
           }).format(Number(product.price))
         : "";
 
-      card.appendChild(price);
-      grid.appendChild(card);
+     card.appendChild(price);
+
+// Add to Cart button
+const addButton = document.createElement("button");
+addButton.type = "button";
+addButton.className = "btn gold";
+addButton.textContent = "ADD TO CART";
+
+addButton.addEventListener("click", () => {
+  addToCart(product);
+});
+
+card.appendChild(addButton);
+grid.appendChild(card);
     });
 
   } catch (error) {
