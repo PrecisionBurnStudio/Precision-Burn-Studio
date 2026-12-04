@@ -176,7 +176,72 @@
     max-width: 100%;
   }
 }
+.store-cart-item {
+  display: flex;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #333;
+}
 
+.store-cart-item img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: #1b1b1b;
+  border-radius: 5px;
+}
+
+.store-cart-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.store-cart-item-details strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.store-cart-item-details p {
+  color: var(--gold);
+  font-weight: 700;
+  margin: 5px 0 10px;
+}
+
+.store-cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.store-cart-quantity button {
+  width: 30px;
+  height: 30px;
+  background: #222;
+  border: 1px solid #444;
+  color: var(--gold);
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.store-cart-quantity span {
+  color: white;
+  font-weight: 700;
+}
+
+.store-cart-remove {
+  display: block;
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -337,7 +402,166 @@ const storeSupabase = window.supabase.createClient(
   "https://novkaqylwqdtwceypyrk.supabase.co",
   "sb_publishable_XCShczpfe0WhoNWuUYgGug_-M9o_c0t"
 );
+// Shopping cart storage
+let storeCart = [];
 
+try {
+  storeCart = JSON.parse(localStorage.getItem("pbs_store_cart")) || [];
+} catch (error) {
+  storeCart = [];
+}
+
+// Save cart
+function saveStoreCart() {
+  localStorage.setItem("pbs_store_cart", JSON.stringify(storeCart));
+}
+
+// Add product to cart
+function addToCart(product) {
+  const existing = storeCart.find(item => item.id === product.id);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    storeCart.push({
+      id: product.id,
+      product_name: product.product_name,
+      price: Number(product.price),
+      image_path: product.image_path,
+      quantity: 1
+    });
+  }
+
+  saveStoreCart();
+  updateStoreCart();
+
+  document.getElementById("storeCartOverlay").classList.add("open");
+}
+
+// Get product image URL
+function getCartImageUrl(path) {
+  if (!path) return "";
+
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const cleanPath = path
+    .replace(/^\/+/, "")
+    .replace(/^store-products\//, "");
+
+  return storeSupabase.storage
+    .from("store-products")
+    .getPublicUrl(cleanPath).data.publicUrl;
+}
+
+// Update cart display
+function updateStoreCart() {
+  const itemsContainer = document.getElementById("storeCartItems");
+  const countDisplay = document.getElementById("storeCartCount");
+  const subtotalDisplay = document.getElementById("storeCartSubtotal");
+  const checkoutButton = document.getElementById("storeCheckoutButton");
+
+  itemsContainer.innerHTML = "";
+
+  const totalItems = storeCart.reduce(
+    (sum, item) => sum + item.quantity, 0
+  );
+
+  const subtotal = storeCart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  countDisplay.textContent = totalItems;
+
+  subtotalDisplay.textContent = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(subtotal);
+
+  checkoutButton.disabled = storeCart.length === 0;
+
+  if (storeCart.length === 0) {
+    itemsContainer.textContent = "Your cart is currently empty.";
+    itemsContainer.className = "store-cart-items store-cart-empty";
+    return;
+  }
+
+  itemsContainer.className = "store-cart-items";
+
+  storeCart.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "store-cart-item";
+
+    if (item.image_path) {
+      const image = document.createElement("img");
+      image.src = getCartImageUrl(item.image_path);
+      image.alt = item.product_name;
+      row.appendChild(image);
+    }
+
+    const details = document.createElement("div");
+    details.className = "store-cart-item-details";
+
+    const name = document.createElement("strong");
+    name.textContent = item.product_name;
+
+    const price = document.createElement("p");
+    price.textContent = "$" + Number(item.price).toFixed(2);
+
+    const quantity = document.createElement("div");
+    quantity.className = "store-cart-quantity";
+
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.addEventListener("click", () => changeCartQuantity(item.id, -1));
+
+    const number = document.createElement("span");
+    number.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.addEventListener("click", () => changeCartQuantity(item.id, 1));
+
+    quantity.append(minus, number, plus);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "store-cart-remove";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => removeCartItem(item.id));
+
+    details.append(name, price, quantity, remove);
+    row.appendChild(details);
+    itemsContainer.appendChild(row);
+  });
+}
+
+// Change quantity
+function changeCartQuantity(id, amount) {
+  const item = storeCart.find(product => product.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    removeCartItem(id);
+    return;
+  }
+
+  saveStoreCart();
+  updateStoreCart();
+}
+
+// Remove product
+function removeCartItem(id) {
+  storeCart = storeCart.filter(item => item.id !== id);
+  saveStoreCart();
+  updateStoreCart();
+}
+
+// Restore cart when page loads
+updateStoreCart();
 async function loadStoreProducts() {
   const grid = document.getElementById("storeProductGrid");
 
