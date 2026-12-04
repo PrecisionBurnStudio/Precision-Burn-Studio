@@ -756,6 +756,104 @@ function removeCartItem(id) {
 
 // Restore cart when page loads
 updateStoreCart();
+  // STORE CHECKOUT ORDER SUMMARY
+
+function formatStoreMoney(amount) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(amount);
+}
+
+function updateCheckoutSummary() {
+  const itemsContainer = document.getElementById("checkoutOrderItems");
+  const subtotalDisplay = document.getElementById("checkoutSubtotal");
+  const shippingDisplay = document.getElementById("checkoutShipping");
+  const totalDisplay = document.getElementById("checkoutGrandTotal");
+  const deliveryMessage = document.getElementById("storeDeliveryMessage");
+  const shippingNotice = document.getElementById("checkoutShippingNotice");
+  const paymentButton = document.getElementById("storePaymentButton");
+  const localDelivery = document.getElementById("localDelivery").checked;
+
+  const totalItems = storeCart.reduce(
+    (sum, item) => sum + item.quantity, 0
+  );
+
+  const subtotal = storeCart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  let shipping = 0;
+  let canCheckout = true;
+
+  itemsContainer.innerHTML = "";
+
+  storeCart.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "checkout-total-row";
+
+    const name = document.createElement("span");
+    name.textContent = item.product_name + " × " + item.quantity;
+
+    const price = document.createElement("strong");
+    price.textContent = formatStoreMoney(item.price * item.quantity);
+
+    row.append(name, price);
+    itemsContainer.appendChild(row);
+  });
+
+  if (localDelivery) {
+    shipping = 10;
+    deliveryMessage.textContent =
+      "Local delivery selected. A $10.00 delivery fee applies.";
+    shippingNotice.textContent =
+      "Local delivery is available within 30 miles of Lusby, Maryland.";
+  } else if (totalItems <= 2) {
+    shipping = 8.95;
+    deliveryMessage.textContent =
+      "Standard shipping: $8.95 for 1–2 items.";
+    shippingNotice.textContent =
+      "Flat-rate shipping applies based on the total number of items.";
+  } else if (totalItems <= 5) {
+    shipping = 10.95;
+    deliveryMessage.textContent =
+      "Standard shipping: $10.95 for 3–5 items.";
+    shippingNotice.textContent =
+      "Flat-rate shipping applies based on the total number of items.";
+  } else if (totalItems <= 10) {
+    shipping = 13.95;
+    deliveryMessage.textContent =
+      "Standard shipping: $13.95 for 6–10 items.";
+    shippingNotice.textContent =
+      "Flat-rate shipping applies based on the total number of items.";
+  } else {
+    canCheckout = false;
+    deliveryMessage.textContent =
+      "Your order requires a shipping review.";
+    shippingNotice.textContent =
+      "Orders over 10 items require manual shipping review before payment. Please contact us for a shipping quote.";
+  }
+
+  subtotalDisplay.textContent = formatStoreMoney(subtotal);
+  shippingDisplay.textContent = canCheckout
+    ? formatStoreMoney(shipping)
+    : "To be determined";
+
+  totalDisplay.textContent = canCheckout
+    ? formatStoreMoney(subtotal + shipping)
+    : "Pending shipping review";
+
+  paymentButton.disabled = !canCheckout || storeCart.length === 0;
+}
+
+// Update when delivery preference changes
+document.getElementById("localDelivery").addEventListener(
+  "change",
+  updateCheckoutSummary
+);
+
+// Initial checkout summary
+updateCheckoutSummary();
 async function loadStoreProducts() {
   const grid = document.getElementById("storeProductGrid");
 
